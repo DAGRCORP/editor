@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>TipTap Colaborativo Simple</title>
+  <script type="module">
+    import { Editor } from 'https://esm.sh/@tiptap/core'
+    import StarterKit from 'https://esm.sh/@tiptap/starter-kit'
+    import Collaboration from 'https://esm.sh/@tiptap/extension-collaboration'
+    import * as Y from 'https://esm.sh/yjs'
+    import { WebsocketProvider } from 'https://esm.sh/y-websocket'
+
+    const ydoc = new Y.Doc()
+    const provider = new WebsocketProvider('wss://demos.yjs.dev', 'tiptap-colaborativo-simple', ydoc)
+
+    const editor = new Editor({
+      element: document.querySelector('#editor'),
+      extensions: [
+        StarterKit.configure({ history: false }),
+        Collaboration.configure({ document: ydoc })
+      ],
+      content: '<p>Colabora aquí en tiempo real...</p>',
+    })
+  </script>
+
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #f9f9f9;
+    }
+    #editor {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1rem;
+      border: 1px solid #ccc;
+      background: #fff;
+      min-height: 300px;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <h2 style="text-align:center">📝 Editor TipTap Colaborativo</h2>
+  <div id="editor"></div>
+</body>
+</html>
